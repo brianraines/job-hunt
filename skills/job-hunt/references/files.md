@@ -56,7 +56,7 @@ Ledger columns, one row per company:
 | Last eval | Verdict, score when scored, and the path of the latest eval report: `{Verdict}, score {n}: {path}` |
 | Status | `active` or `paused`, with an optional reason |
 
-Interview, `eval`, `search` and `score companies` write the ledger. `score companies` changes only `Last eval`. Search only refreshes `Last verified`, the three review columns and `Reviews checked` of existing rows; it never adds, removes or reorders rows or changes any other column.
+Interview, `eval`, `company-hunt`, `search` and `score companies` write the ledger. `company-hunt` writes only after explicit operator approval. `score companies` changes only `Last eval`. Search only refreshes `Last verified`, the three review columns and `Reviews checked` of existing rows; it never adds, removes or reorders rows or changes any other column.
 
 ## IDEAL_BENEFITS.md
 
@@ -65,7 +65,7 @@ Template: `templates/IDEAL_BENEFITS.md`. Compensation and benefits expectations.
 Complete when it has:
 
 - A minimum acceptable base salary or total compensation, with currency
-- At least one Must-have and one Nice-to-have
+- Must-haves and Nice-to-haves, each with at least one item or explicitly "none" (unposted perks and equipment expectations may be kept in an interview/offer verification section so they do not penalize posting scorecards)
 
 ## RED_FLAGS.md
 
@@ -95,9 +95,16 @@ These are not directive files and are never part of the completeness check.
 | Path in `DATA` | Template | Written by |
 | --- | --- | --- |
 | `CONNECTIONS.md` | `templates/CONNECTIONS.md` | `connect`; the `Status` column belongs to the operator |
-| `evals/{company-slug}-{yyyyMMdd-HHmmss}.md` | `templates/EVAL.md` | `eval` |
+| `TARGET_COMPANIES.md` | none | operator-maintained Tier-1 priority shortlist of highest-priority target companies for searches, outreach, and prep (`active target`, `paused`, `archived` belong to the operator) |
+| `POTENTIAL_COMPANIES.md` | `templates/POTENTIAL_COMPANIES.md` | `company-hunt`; curated list of companies to look into and why (`Strong fit` / `Possible fit` only; never blacklisted or `Not a fit`); `Status` and `Notes` belong to the operator |
+| `JOB_CANDIDATE_SITES.md` | none | operator-maintained directory of active recruiter-searchable candidate profile websites and marketplaces; the skill never signs in, creates accounts, or posts profiles automatically |
+| `evals/{company-slug}-{yyyyMMdd-HHmmss}.md` | `templates/EVAL.md` | `eval` (and `company-hunt` for approved additions) |
+| `company-hunt/COMPANY-HUNT-{yyyyMMdd-HHmmss}.md` | `templates/COMPANY_HUNT.md` | `company-hunt` |
 | `search/{yyyy-mm-dd}/SEARCH-{yyyyMMdd-HHmmss}.md` | `templates/SEARCH.md` | `search` |
 | `search/seen.csv` | `templates/seen.csv` | `search` |
+| `search/postings.csv` | `templates/postings.csv` | `search`; master matching opportunities (Strong/Possible/Stretch meeting score threshold); operator notes are preserved |
+| `search/shortlist.csv` | `templates/shortlist.csv` | `review`; postings given a thumbs up by the operator (`status` and `notes` belong to the operator) |
+| `search/feedback.csv` | `templates/feedback.csv` | `review` (read by `search`); thumbs-up/down log and learned `filter_rule` exclusions |
 | `search/sources.csv` | `templates/sources.csv` | `search`; ledger of boards and discovery sites with how each was read, yield and status; the `notes` column belongs to the operator |
 | `SCORING.md` | `templates/SCORING.md` | `score companies` and `score jobs` (see `references/score.md`) |
 | `scores/COMPANIES-{yyyyMMdd-HHmmss}.md` | none | `score companies` |

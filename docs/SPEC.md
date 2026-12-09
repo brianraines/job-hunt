@@ -82,6 +82,8 @@ Each release passes the acceptance checks for its scope and updates `CHANGELOG.m
 | `evals/{company-slug}-{yyyyMMdd-HHmmss}.md` | Markdown | `eval` |
 | `search/{yyyy-mm-dd}/SEARCH-{yyyyMMdd-HHmmss}.md` | Markdown | `search` |
 | `search/seen.csv` | CSV | `search` |
+| `search/shortlist.csv` | CSV | `review`; status and notes columns by the operator |
+| `search/feedback.csv` | CSV | `review`; read by `search` for learned thumbs-down filter rules |
 | `search/sources.csv` | CSV | `search`; `notes` column by the operator |
 | `SCORING.md` | Markdown | `score companies`, `score jobs` |
 | `scores/COMPANIES-{yyyyMMdd-HHmmss}.md`, `scores/JOBS-{yyyyMMdd-HHmmss}.md` | Markdown | `score companies`, `score jobs` |
@@ -130,7 +132,7 @@ Sufficiency: every profile section filled; Must-haves and Nice-to-haves. Fewer t
 
 Compensation: base salary range, total compensation expectations, minimum acceptable, equity preferences; health, retirement and other core benefits; time off and leave; learning budget and equipment; remote-work support and travel; Must-haves and Nice-to-haves.
 
-Sufficiency: a minimum acceptable base or total compensation figure; Must-haves and Nice-to-haves.
+Sufficiency: a minimum acceptable base or total compensation figure; Must-haves and Nice-to-haves (each with at least one item or explicitly "none" when unposted perks are tracked as an interview/offer checklist).
 
 ### `RED_FLAGS.md`
 
@@ -159,6 +161,7 @@ Effect of a blacklisted company:
 | `/job-hunt interview` | Full interview of all directive files, starting from their current content. |
 | `/job-hunt eval {company}` | Evaluate a company; add or update it in the ledger. |
 | `/job-hunt search` | Search for matching openings and write a report. |
+| `/job-hunt review [report]` | Step through a search report's postings one at a time (`triage` alias): thumbs up saves to `search/shortlist.csv`, thumbs down refines `search` filtering via directive updates and `search/feedback.csv`. |
 | `/job-hunt connect {company}` | Find recruiters and hiring managers at a company and add them to `CONNECTIONS.md`. |
 | `/job-hunt score companies` | Review the company weight matrix with the operator, then score and rank every ledger company from its latest eval. |
 | `/job-hunt score jobs` | Review the job weight matrix with the operator, then score and rank the opportunities in the latest search report. |
@@ -209,13 +212,12 @@ Goal: complete every directive file without asking for facts the operator's sour
 
 ## Search
 
-`/job-hunt search` finds open postings that match the directive files.
+`/job-hunt search` finds open postings across the market that match the directive files, gated by `BLACKLIST.md` and `RED_FLAGS.md` rather than bounded by `IDEAL_COMPANIES.md`.
 
 Sources:
 
-1. Every `active` ledger company's board. Prefer a tracking system's documented public listing endpoint (for example Greenhouse, Lever, Ashby or Workday) over scraping HTML. A careers page that lists jobs only through JavaScript is rendered in a signed-out browser, if the agent has one. When `Last verified` or `Reviews checked` is more than 90 days old, re-verify the board and refresh the reviews during the run and update the ledger.
-2. Lead boards: employer boards outside the ledger recorded in `search/sources.csv` by earlier runs. Search never adds them to the ledger.
-3. General web search with the keywords from `IDEAL_ROLES.md`, varied across tracking-system hosts (including Workday) and with unrestricted queries.
+1. General and ATS-host web searches with the keywords from `IDEAL_ROLES.md`, varied across tracking-system hosts (including Workday, Greenhouse, Ashby, Lever and SmartRecruiters) and unrestricted queries.
+2. Priority target boards (`TARGET_COMPANIES.md` when present), remembered `lead-board` entries in `search/sources.csv`, and `active` `IDEAL_COMPANIES.md` boards (using `IDEAL_COMPANIES.md` as company context and board memory rather than a discovery ceiling). Prefer documented public listing endpoints over scraping HTML, render JavaScript-only pages in a signed-out browser when needed, and pre-filter excluded titles/specialties and clearly ineligible listing locations before applying the 300-posting opening cap. When an active ledger row's `Last verified` or `Reviews checked` is more than 90 days old, re-verify the board and refresh the reviews during the run and update the ledger.
 
 Rules:
 
@@ -289,11 +291,19 @@ Each with a ready-to-open link.
 Each query and source with its result count.
 ```
 
+## Review
+
+`/job-hunt review [report]` (or `triage [report]`) steps through the opportunities in a search report (defaulting to the latest `SEARCH-*.md` report, skipping URLs already recorded in `search/feedback.csv` unless asked to re-review) one posting per turn.
+
+- For each posting, presents `[k/N] Title — Company`, the posting URL, score and fit, company eval status, location, posted compensation, why it matched, and gaps/watchpoints, then asks for **thumbs up** or **thumbs down** with a reason (or `skip` / `stop`).
+- **Thumbs up:** upserts the posting into `search/shortlist.csv` (`url,company,title,location,compensation,fit,score,reason,reviewed_at,search_report,status,notes`; `status` starts as `shortlisted` and belongs to the operator) after a `.history/` backup, and records `vote = up` in `search/feedback.csv`.
+- **Thumbs down:** records `vote = down` and the operator's reason in `search/feedback.csv`, removes the URL from `search/postings.csv` (after a `.history/` backup), and turns the reason into a durable filter rule—updating the appropriate directive file (`IDEAL_ROLES.md`, `RED_FLAGS.md`, `IDEAL_BENEFITS.md`, `IDEAL_COMPANIES.md`, or proposing `BLACKLIST.md` with explicit confirmation) and storing a checkable `filter_rule` in `search/feedback.csv` that future `search` runs enforce automatically.
+
 ## Scoring
 
 Scores rank companies and postings within their verdict or rating. They never change a verdict or rating; dealbreakers still decide Not a fit and Skip.
 
-- `SCORING.md` holds two matrices. The company matrix has one row per Must-have and Nice-to-have in `IDEAL_COMPANIES.md`; the job matrix has one row per Must-have and Nice-to-have in `IDEAL_ROLES.md` and `IDEAL_BENEFITS.md`. Criteria are copied word for word; weights are whole numbers that sum to 100 in each matrix.
+- `SCORING.md` holds two matrices and an optional `Minimum report score: {n}` (`0` to `100`). The company matrix has one row per Must-have and Nice-to-have in `IDEAL_COMPANIES.md`; the job matrix has one row per Must-have and Nice-to-have in `IDEAL_ROLES.md` and `IDEAL_BENEFITS.md`. Criteria are copied word for word; weights are whole numbers that sum to 100 in each matrix. When `Minimum report score` is set and the job matrix is in sync, `search` reports under Opportunities and retains in `search/postings.csv` only opportunities scoring at least `{n}`, while still recording lower-scoring rated postings in `search/seen.csv` and reporting their count.
 - `SCORING.md` is not a directive file: it is not part of the completeness check, and a missing or out-of-date matrix never triggers the interview. It is written only by the `score` commands, after the operator confirms the weights, with a `.history/` copy first.
 - First matrix: Must-haves share 70 points and Nice-to-haves 30, split evenly; if either list is empty the other gets 100. Later runs keep existing weights, add new criteria at 0 and drop removed ones, then ask the operator to confirm or adjust.
 - Score = the total weight of criteria confirmed met, out of 100. Unmet and unknown criteria earn nothing, so missing evidence never raises a score; the weight of unknown criteria is reported alongside as "% of weight unknown", and above 50% the score is marked low confidence. With every criterion unknown, the item is not scored. (A score rescaled over known criteria was rejected on October 11, 2026: with typical evals it gave almost every company 100 and ranked a company with a confirmed unmet criterion below companies with no evidence.)

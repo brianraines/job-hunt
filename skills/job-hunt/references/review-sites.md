@@ -25,3 +25,14 @@ Find each company page with one web search such as `"Example Co" Glassdoor revie
 
 - Value: the link to the company's public page on teamblind.com.
 - Do not read posts or reviews that need sign-in. A public Blind page can be cited for a red-flag signal, such as a layoff report, only as an unverified claim alongside another source.
+
+## Comparably, Indeed & Built In
+
+- Use public company overview, culture, engineering, or compensation pages on `comparably.com`, `indeed.com`, and `builtin.com` (and comparable public review sites) to supplement Glassdoor when Glassdoor blocks automated reads or lacks engineering/remote/autonomy detail.
+- Record an actual rating, score, or award only when read from a directly opened public page; otherwise record the link tried and `"not checked"` (optionally noting a search snippet as unverified context only).
+- Do not bypass login walls or CAPTCHAs; never copy third-party re-quoted ratings as opened site values.
+
+## Best Places to Work ledgers
+
+- Use public employer recognition ledgers—such as Built In Best Places to Work (US, Remote, Dallas), Glassdoor Best Places to Work, Great Place to Work / Fortune, Comparably Best Places to Work awards, and DFW regional Best Places to Work lists—both to discover candidate companies during `company-hunt` and as supporting culture evidence during evaluation.
+- Cite the specific ledger URL opened and the year/category (for example, `Built In 2026 Best Places to Work - Remote`). Recognition on a ledger supports Nice-to-haves or positive culture signals but never overrides a `RED_FLAGS.md` dealbreaker (such as confirmed recent >=10% layoffs) or missing Must-have evidence.

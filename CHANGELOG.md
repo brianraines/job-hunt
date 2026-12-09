@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0 — unreleased
+
+- New `review [report]` (`triage` alias) subcommand (`references/review.md`): steps through a search report's opportunities one posting at a time for operator thumbs-up / thumbs-down feedback with a reason. Thumbs-up postings are saved to `search/shortlist.csv` (`templates/shortlist.csv`); thumbs-down reasons prune `search/postings.csv`, update directive exclusions/dealbreakers, and record learned `filter_rule` rows in `search/feedback.csv` (`templates/feedback.csv`) that `search` enforces on subsequent runs.
+- Open-market `search` discovery and `Minimum report score`: `search` discovers postings broadly across web and ATS queries alongside priority, lead and ledger boards, enforcing `BLACKLIST.md` and `RED_FLAGS.md` rather than bounding discovery to `IDEAL_COMPANIES.md`. Listing-level title/specialty exclusions and ineligible locations are pre-filtered before the 300-posting opening cap, scorecards verify two-way resume/required-qualification fit, and an optional `Minimum report score` in `SCORING.md` filters reported opportunities and `search/postings.csv` to high-scoring matches while preserving lower-scoring rows in `search/seen.csv`.
+- `IDEAL_BENEFITS.md` Must-haves and Nice-to-haves may be explicitly `"none"` so unposted perks and equipment preferences can live in an interview/offer checklist without distorting posting scores.
+- Synced `company-hunt`, `POTENTIAL_COMPANIES.md`, and `search/postings.csv` templates and references.
+
 ## 0.6.0 — unreleased
 
 - `search` reads Workday boards through Workday's public listing endpoint (`POST /wday/cxs/{tenant}/{site}/jobs`) and one-posting endpoint, built only from a board URL the agent opened.

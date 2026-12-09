@@ -6,12 +6,13 @@ Uses: `references/privacy.md`, `references/files.md` and the template `templates
 
 ## The matrices
 
-`DATA/SCORING.md` holds two weight matrices:
+`DATA/SCORING.md` holds two weight matrices and an optional `Minimum report score: {n}` line (`0` to `100`):
 
 - **Company matrix:** one row per Must-have and Nice-to-have in `IDEAL_COMPANIES.md`.
 - **Job matrix:** one row per Must-have and Nice-to-have in `IDEAL_ROLES.md` and `IDEAL_BENEFITS.md`, with the source file named in each row.
+- **Minimum report score (optional):** when set (for example `Minimum report score: 85`) and the job matrix is in sync, `search` includes in the report's Opportunities section and retains in `search/postings.csv` only opportunities whose computed score is at least `{n}`. Scored opportunities below `{n}` remain recorded in `search/seen.csv` and are counted in the report header as below threshold.
 
-Each row copies its criterion word for word from the directive file. Weights are whole numbers from 0 to 100, and each matrix's weights sum to exactly 100. A list written as "None" contributes no rows.
+Each row copies its criterion word for word from the directive file. Weights are whole numbers from 0 to 100, and each matrix's weights sum to exactly 100. A list written as "None" contributes no rows. Prefer posting-observable criteria in `IDEAL_ROLES.md` and `IDEAL_BENEFITS.md` Must-haves and Nice-to-haves so scores reflect role fit rather than unposted HR boilerplate.
 
 A matrix is **in sync** when its rows are exactly the current list items, comparing text without regard to case, surrounding spaces or a trailing period. A matrix with no rows, or with weights that do not sum to 100, is not set.
 

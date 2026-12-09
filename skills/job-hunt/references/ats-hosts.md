@@ -66,6 +66,7 @@ When a careers page lists jobs only through JavaScript and no endpoint above cov
 - On HTTP 429 (rate limited), wait and retry at a slower pace, at most three times. On HTTP 403, a block page or a challenge, stop reading that site for the rest of the run. Record what was listed before the block as unverified leads, and list the board under "Sources not checked".
 - If no browser tool is available, or rendering fails, list the board under "Sources not checked" with its link, and say why.
 
+
 ## Confirm a hit
 
 A board that answers is not yet proof. Before recording it:

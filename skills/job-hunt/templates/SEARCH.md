@@ -1,8 +1,9 @@
 # Job search — YYYY-MM-DD HH:mm {time zone}
 
 Directive files: PROFILE.md (reviewed YYYY-MM-DD), IDEAL_ROLES.md (...), IDEAL_COMPANIES.md (...), IDEAL_BENEFITS.md (...), RED_FLAGS.md (...), BLACKLIST.md (...)
-Sources: {n} ledger boards ({n} re-verified), {n} web searches. Postings opened: {n} of {n} matching titles (cap 300; {n} skipped by the cap).
-Opportunities: {n} (Strong {n}, Possible {n}, Stretch {n}). Excluded: {n}. Blacklisted companies dropped: {n}. Previously reported: {n}.
+Sources: {n} boards read ({n} ledger re-verified), {n} web searches. Postings opened: {n} of {n} pre-filtered matching titles (cap 300; {n} skipped by the cap).
+Opportunities reported (score >= {threshold}): {n} (Strong {n}, Possible {n}, Stretch {n}). Below score threshold: {n}. Excluded: {n}. Blacklisted companies dropped: {n}. Previously reported: {n}.
+Master postings: [postings.csv](../postings.csv), {n} matching rows meeting threshold; {n} added, {n} refreshed and {n} removed this run. Skip, not a match and below-threshold postings remain in seen history only.
 
 ## Source mix
 
